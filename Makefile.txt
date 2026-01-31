@@ -1,0 +1,21 @@
+# Makefile pour compiler le visualiseur OBJ
+
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -O2
+LDFLAGS = -lGL -lGLEW -lglfw -lm
+
+TARGET = obj_viewer
+SOURCE = obj_viewer.cpp
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCE)
+	$(CXX) $(CXXFLAGS) $(SOURCE) -o $(TARGET) $(LDFLAGS)
+
+clean:
+	rm -f $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET) tin.obj
+
+.PHONY: all clean run
